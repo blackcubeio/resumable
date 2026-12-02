@@ -9,7 +9,7 @@
 | Namespace | `Blackcube\Resumable` |
 | Service | `ResumableService` (chunks, assembly, deletion, preview streams), `ResumableConfig` (endpoints, chunk size, thumbnail size, icon alias, `cleanFilename()`) |
 | Handlers | `Handlers\ResumableUploadHandler` (GET test / POST chunk), `Handlers\ResumablePreviewHandler` (GET), `Handlers\ResumableDeleteHandler` (DELETE) — all implement `Psr\Http\Server\RequestHandlerInterface` directly, no `blackcube/handler` |
-| Requires | PHP ^8.2, `blackcube/fileprovider` ^1.0, `psr/http-factory` ^1.1, `psr/http-message` ^2.0, `psr/http-server-handler` ^1.0, `psr/log` ^3.0, `yiisoft/aliases` ^3.1, `yiisoft/data-response` ^2.2, `yiisoft/http` ^1.3. Suggests `blackcube/bleet` (the widget), `intervention/image` (thumbnails in the preview). |
+| Requires | PHP ^8.2, `blackcube/fileprovider` ^1.0, `psr/http-factory` ^1.1, `psr/http-message` ^2.0, `psr/http-server-handler` ^1.0, `psr/log` ^3.0, `yiisoft/aliases` ^3.1, `yiisoft/data-response` ^2.2, `yiisoft/http` ^1.4. Suggests `blackcube/bleet` (the widget), `intervention/image` (thumbnails in the preview). |
 | Yii config | config-plugin: `config/common/params.php` (block `blackcube/resumable`), `config/common/di.php` (`ResumableConfig` only; the service and the handlers are autowired). |
 | License | BSD-3-Clause |
 
