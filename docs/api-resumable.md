@@ -95,13 +95,13 @@ $complete = $service->isComplete('abc123', 'photo.jpg', 10);
 
 ### assemble
 
-Assemble the chunks of that file into the final file. Chunks belonging to another
-filename are left alone, even when they share the identifier. Returns the final filename
-or empty string on failure.
+Assemble the chunks of that file into the final file, then delete the chunk directory of
+the identifier, including chunks belonging to another filename under the same identifier.
+Returns the final filename or empty string on failure.
 
 ```php
 $filename = $service->assemble('abc123', 'photo.jpg');
-// '@bltmp/photo.jpg'
+// 'photo.jpg'
 ```
 
 ### deleteTmpFile
