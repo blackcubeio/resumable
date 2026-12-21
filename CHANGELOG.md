@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- The functional test application builds its PSR-7 request and responses with `httpsoft/http-message` and
+  `httpsoft/http-server-request` instead of `nyholm/psr7` and `nyholm/psr7-server`.
+
 ## [1.1.0] - 2026-12-02
 
 ## [1.0.0] - 2026-10-25
