@@ -4,7 +4,7 @@
 
 | Point | Where | Use |
 |---|---|---|
-| Upload rules | subclass `ResumableService` (every method is `public`, the class is not final) and bind it in the application `di.php` | other chunk layout, extra validation before `saveChunk()`, post-assembly hook; the handlers type-hint `ResumableService`, so the subclass is injected |
+| Upload rules | subclass `ResumableService` (every method is `public` except `getChunkDir()` / `getChunkPath()`, which are `private` (`src/ResumableService.php:216-225`); the class is not final) and bind it in the application `di.php` | other chunk layout, extra validation before `saveChunk()`, post-assembly hook; the handlers type-hint `ResumableService`, so the subclass is injected |
 | Endpoints, sizes, icons | the `blackcube/resumable` params | no code |
 | Filetype icons | `filetypeIconAlias` pointing to an application directory of `<ext>.png` + `file.png` | icons other than the 31 of `blackcube/fileprovider` |
 | Handlers | own `RequestHandlerInterface` using `ResumableService`, or a subclass of a handler (public `handle()`, private helpers) | other parameter names, authentication inside the handler, other response bodies |

@@ -32,7 +32,7 @@
 | `chunkExists(string $identifier, string $filename, int $chunkNumber): bool` | `fileExists()` on the chunk path (`:46-50`) |
 | `saveChunk(string $identifier, string $filename, int $chunkNumber, mixed $stream): void` | creates the chunk directory when absent, then `writeStream()` (`:57-71`); the caller owns the stream |
 | `isComplete(string $identifier, string $filename, int $totalChunks): bool` | `false` when `$totalChunks <= 0`; otherwise every chunk `1..n` must exist, one `fileExists()` each (`:76-88`) |
-| `assemble(string $identifier, string $filename): string` | lists the chunk directory, keeps the files whose basename starts with `<filename>.part`, `natsort()`s them, concatenates their streams into a `php://temp` stream, writes it to `<tmp>/<cleanFilename(filename)>`, deletes the chunk directory, returns the clean filename; `''` only when `php://temp` cannot be opened (`:95-133`). Chunks of another filename sharing the identifier stay in place. |
+| `assemble(string $identifier, string $filename): string` | lists the chunk directory, keeps the files whose basename starts with `<filename>.part`, `natsort()`s them, concatenates their streams into a `php://temp` stream, writes it to `<tmp>/<cleanFilename(filename)>`, deletes the chunk directory, returns the clean filename; `''` only when `php://temp` cannot be opened (`:95-133`). Chunks of another filename sharing the identifier are not assembled but are deleted with the directory (`:127`, `:216-220`). |
 
 ### Files
 
