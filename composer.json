@@ -41,10 +41,10 @@
         "codeception/module-filesystem": "^3.0",
         "codeception/module-phpbrowser": "^4.1",
         "codeception/module-rest": "^3.4",
+        "httpsoft/http-message": "^1.1",
+        "httpsoft/http-server-request": "^1.1",
         "intervention/image": "^3.11 || ^4.3",
         "league/flysystem-aws-s3-v3": "^3.35",
-        "nyholm/psr7": "^1.8",
-        "nyholm/psr7-server": "^1.1",
         "phpcompatibility/php-compatibility": "^9.3",
         "vlucas/phpdotenv": "^5.8"
     },
