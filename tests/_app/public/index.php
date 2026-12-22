@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -25,8 +25,9 @@ use Blackcube\FileProvider\Flysystem\FlysystemAwsS3;
 use Blackcube\FileProvider\Flysystem\FlysystemLocal;
 use Blackcube\Resumable\ResumableConfig;
 use Blackcube\Resumable\ResumableService;
-use Nyholm\Psr7\Factory\Psr17Factory;
-use Nyholm\Psr7Server\ServerRequestCreator;
+use HttpSoft\Message\ResponseFactory;
+use HttpSoft\Message\StreamFactory;
+use HttpSoft\ServerRequest\ServerRequestCreator;
 use Psr\Http\Message\ResponseInterface;
 use Yiisoft\Aliases\Aliases;
 use Yiisoft\DataResponse\Formatter\JsonFormatter;
@@ -39,15 +40,10 @@ if (getenv('FILESYSTEM_TYPE') === false) {
     $dotenv->safeLoad();
 }
 
-$psr17Factory = new Psr17Factory();
+$responseFactory = new ResponseFactory();
+$streamFactory = new StreamFactory();
 
-$creator = new ServerRequestCreator(
-    $psr17Factory,
-    $psr17Factory,
-    $psr17Factory,
-    $psr17Factory
-);
-$request = $creator->fromGlobals();
+$request = ServerRequestCreator::createFromGlobals();
 
 $basePath = sys_get_temp_dir() . '/resumable-functional-tests';
 
@@ -104,34 +100,34 @@ $resumableConfig = new ResumableConfig(
 
 $resumableService = new ResumableService($fileProvider, $resumableConfig);
 
-$jsonResponseFactory = new JsonResponseFactory($psr17Factory, new JsonFormatter());
+$jsonResponseFactory = new JsonResponseFactory($responseFactory, new JsonFormatter());
 
 $path = $request->getUri()->getPath();
 $method = $request->getMethod();
 
 $response = match (true) {
     str_ends_with($path, '/upload') === true => (new ResumableUploadHandler(
-        $psr17Factory,
+        $responseFactory,
         $jsonResponseFactory,
         $resumableService,
         $resumableConfig,
     ))->handle($request),
 
     str_ends_with($path, '/upload/preview') === true => (new ResumablePreviewHandler(
-        $psr17Factory,
-        $psr17Factory,
+        $responseFactory,
+        $streamFactory,
         $resumableService,
         $resumableConfig,
         $aliases,
     ))->handle($request),
 
     str_ends_with($path, '/upload/delete') === true => (new ResumableDeleteHandler(
-        $psr17Factory,
+        $responseFactory,
         $resumableService,
     ))->handle($request),
 
-    default => $psr17Factory->createResponse(404)
-        ->withBody($psr17Factory->createStream('Not Found')),
+    default => $responseFactory->createResponse(404)
+        ->withBody($streamFactory->createStream('Not Found')),
 };
 
 emitResponse($response);

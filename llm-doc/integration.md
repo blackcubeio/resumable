@@ -45,7 +45,7 @@ echo Bleet::upload($model, 'files')
     ->render();
 ```
 
-Client package: `@blackcube/aurelia-bridge-resumablejs` (`bleet-upload` attribute) with `resumablejs`.
+Client package: `@blackcube/aurelia-bridge-resumablejs` (`blak-upload` attribute) with `resumablejs`; the requests it sends are in `protocol.md`.
 
 ## After the upload
 
