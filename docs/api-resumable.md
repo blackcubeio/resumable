@@ -81,9 +81,11 @@ $exists = $service->chunkExists('abc123', 'photo.jpg', 3);
 Save an uploaded chunk to temporary storage.
 
 ```php
-$stream = $request->getBody()->detach();
+$stream = $uploadedFile->getStream()->detach();
 $service->saveChunk('abc123', 'photo.jpg', 3, $stream);
 ```
+
+The stream stays the caller's: the service does not close it.
 
 ### isComplete
 
@@ -106,7 +108,8 @@ $filename = $service->assemble('abc123', 'photo.jpg');
 
 ### deleteTmpFile
 
-Delete a file from temporary storage. Only allows `@bltmp/` paths. Throws `InvalidArgumentException` for other paths.
+Delete a file from temporary storage: only a path under the temporary alias of the provider (`@bltmp` by default).
+Throws `InvalidArgumentException` for any other path; a file already gone is no error.
 
 ```php
 $service->deleteTmpFile('@bltmp/photo.jpg');
@@ -193,12 +196,13 @@ $handler = new ResumablePreviewHandler(
 
 ### ResumableDeleteHandler
 
-Deletes files from temporary storage only (`@bltmp/`).
+Deletes files from temporary storage only (`@bltmp/`). A refused deletion is logged as a warning (`NullLogger` when
+no logger is given) and answered `403`.
 
 ```php
 use Blackcube\Resumable\Handlers\ResumableDeleteHandler;
 
-$handler = new ResumableDeleteHandler($responseFactory, $resumableService);
+$handler = new ResumableDeleteHandler($responseFactory, $resumableService, $logger);
 ```
 
 ## Upload flow
@@ -229,5 +233,5 @@ FileProvider->move('@bltmp/...', '@blfs/...')
 | Protection | Mechanism |
 |------------|-----------|
 | Path traversal (filename) | `cleanFilename()` removes `../`, `..\\`, `..` |
-| Path traversal (delete) | `deleteTmpFile()` only allows `@bltmp/` prefix |
+| Path traversal (delete) | `deleteTmpFile()` only allows the temporary alias (`@bltmp/`) |
 | Flysystem detection | `PathTraversalDetected` exception → 403 Forbidden |

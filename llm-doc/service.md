@@ -11,7 +11,7 @@
 | `getFiletypeIconAlias(): string` | the configured alias, else `CacheFile::FILETYPE_ICONS_PATH` of `blackcube/fileprovider` (absolute path of its 31 `<ext>.png` icons) (`:71-74`) |
 | `getThumbnailWidth()`, `getThumbnailHeight(): int` | preview thumbnail box |
 
-`static cleanFilename(string $filename): string` (`:89-97`): removes `../`, `..\`, `..`, then replaces every run of characters outside `[a-z0-9_\-.]` (case-insensitive) by one `_`. `'../../../etc/passwd'` → `'etc_passwd'`, `'my photo (1).jpg'` → `'my_photo_1_.jpg'` (`docs/api-resumable.md:52-56`).
+`static cleanFilename(string $filename): string` (`:89-97`): removes `../`, `..\`, `..`, then replaces every run of characters outside `[a-z0-9_\-.]` (case-insensitive) by one `_`. `'../../../etc/passwd'` → `'etc_passwd'`, `'my photo (1).jpg'` → `'my_photo_1_.jpg'` (`docs/api-resumable.md:51-55`, `tests/DocExamples/ResumableDocCest.php:101-108`).
 
 ## `ResumableService` (`src/ResumableService.php`)
 
