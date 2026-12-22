@@ -3,7 +3,7 @@
 Server side of [Resumable.js](https://github.com/23/resumable.js) uploads for Yii: three PSR-15 actions
 (upload by chunks, preview, delete) working on the temporary store (`@bltmp`) of `blackcube/fileprovider`.
 
-Its client side is **`@blackcube/aurelia-bridge-resumablejs`** (the `bleet-upload` attribute), which drives the
+Its client side is **`@blackcube/aurelia-bridge-resumablejs`** (the `blak-upload` attribute), which drives the
 `Upload` widget of `blackcube/bleet`.
 
 ## Installation
@@ -90,9 +90,23 @@ make test-functional
 make test
 ```
 
+## Related packages
+
+| Package | |
+|---|---|
+| [`@blackcube/resumablejs`](https://www.npmjs.com/package/@blackcube/resumablejs) ([GitHub](https://github.com/blackcubeio/nodejs-resumablejs)) | the same answers for a Node application, without the preview |
+| [`@blackcube/aurelia-bridge-resumablejs`](https://www.npmjs.com/package/@blackcube/aurelia-bridge-resumablejs) ([GitHub](https://github.com/blackcubeio/aurelia-bridge-resumablejs)) | the client, Aurelia 2 |
+
 ## Documentation
 
-- [API — Resumable](docs/api-resumable.md)
+| Topic | File |
+|---|---|
+| Overview and contents | [docs/index.md](docs/index.md) |
+| Install, configure, routes, the field | [docs/installation.md](docs/installation.md) |
+| Each route: request, handler, answer | [docs/routes.md](docs/routes.md) |
+| Resumable.js and the client side | [docs/protocol.md](docs/protocol.md) |
+| Config, service and handlers, with examples | [docs/api-resumable.md](docs/api-resumable.md) |
+| Reference for LLMs | [llm-doc/index.md](llm-doc/index.md) |
 
 ## License
 

@@ -28,5 +28,6 @@
 |---|---|---|
 | `service.md` | `ResumableConfig` (constructor, getters, `cleanFilename()`), `ResumableService` (paths, chunk methods, assembly, deletion, preview, type detection). | before calling the service or changing the upload rules |
 | `handlers.md` | The HTTP contract of the three handlers: parameters, status codes, bodies, headers, constructor dependencies. | before routing or consuming the endpoints |
-| `integration.md` | config-plugin files, params and defaults, DI, routes, what the application provides, the `bleet` widget wiring, tests. | before plugging the package in |
+| `protocol.md` | The fields of Resumable.js, the statuses it reads, the client side (`blak-upload`, `Bleet::upload()`). | before wiring the client |
+| `integration.md` | config-plugin files, params and defaults, DI, routes, what the application provides, the `Bleet::upload()` widget wiring, tests. | before plugging the package in |
 | `extension.md` | What extends (service subclass, icons, DI overrides) and what does not. | before extending |
