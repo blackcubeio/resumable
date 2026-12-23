@@ -51,6 +51,6 @@ Constructor: `(ResponseFactoryInterface $responseFactory, ResumableService $resu
 |---|---|
 | missing or `''` | `400` |
 | under the temp alias | `204`, whether the file existed or not |
-| outside the temp alias (`InvalidArgumentException`, including `UnknownFilesystemException`) or Flysystem `PathTraversalDetected` | `403`, after `$logger->warning('Temporary file deletion refused', ['name' => …, 'exception' => …])` |
+| outside the temp alias (`InvalidArgumentException`), under the temp alias with no filesystem registered for it (`UnknownFilesystemException`, a subclass), or Flysystem `PathTraversalDetected` | `403`, after `$logger->warning('Temporary file deletion refused', ['name' => …, 'exception' => …])` |
 
 Empty body in every case.

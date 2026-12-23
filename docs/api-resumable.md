@@ -232,6 +232,6 @@ FileProvider->move('@bltmp/...', '@blfs/...')
 
 | Protection | Mechanism |
 |------------|-----------|
-| Path traversal (filename) | `cleanFilename()` removes `../`, `..\\`, `..` |
+| Path traversal (filename) | `cleanFilename()` removes `../`, `..\`, `..` |
 | Path traversal (delete) | `deleteTmpFile()` only allows the temporary alias (`@bltmp/`) |
 | Flysystem detection | `PathTraversalDetected` exception → 403 Forbidden |

@@ -20,7 +20,7 @@ npm install @blackcube/aurelia-bridge-resumablejs resumablejs
 ## Configure
 
 The config-plugin registers `ResumableConfig` in the container from the `blackcube/resumable` params. In
-`config/params.php` of the application:
+`config/common/params.php` of the application:
 
 ```php
 'blackcube/resumable' => [
