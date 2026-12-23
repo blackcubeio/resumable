@@ -6,7 +6,7 @@
 composer require blackcube/resumable
 ```
 
-Requirements: PHP `^8.2`, `blackcube/fileprovider` `^1.0`. The handlers are autowired: the container of the
+Requirements: PHP `^8.2`, `blackcube/fileprovider` `^2.0`. The handlers are autowired: the container of the
 application provides the PSR-17 factories (`ResponseFactoryInterface`, `StreamFactoryInterface`) and
 `Yiisoft\DataResponse\ResponseFactory\JsonResponseFactory`. Thumbnails need `intervention/image` in the application:
 without it the preview of an image is the image itself.
