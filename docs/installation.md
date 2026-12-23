@@ -6,7 +6,7 @@
 composer require blackcube/resumable
 ```
 
-Requirements: PHP `^8.2`, `blackcube/fileprovider` `^1.0`. The handlers are autowired: the container of the
+Requirements: PHP `^8.2`, `blackcube/fileprovider` `^2.0`. The handlers are autowired: the container of the
 application provides the PSR-17 factories (`ResponseFactoryInterface`, `StreamFactoryInterface`) and
 `Yiisoft\DataResponse\ResponseFactory\JsonResponseFactory`. Thumbnails need `intervention/image` in the application:
 without it the preview of an image is the image itself.
@@ -20,7 +20,7 @@ npm install @blackcube/aurelia-bridge-resumablejs resumablejs
 ## Configure
 
 The config-plugin registers `ResumableConfig` in the container from the `blackcube/resumable` params. In
-`config/params.php` of the application:
+`config/common/params.php` of the application:
 
 ```php
 'blackcube/resumable' => [

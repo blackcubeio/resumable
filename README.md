@@ -17,7 +17,7 @@ The configuration plugin registers `ResumableConfig` in the container.
 
 ## Configuration
 
-`config/params.php` of the application:
+`config/common/params.php` of the application:
 
 ```php
 'blackcube/resumable' => [
